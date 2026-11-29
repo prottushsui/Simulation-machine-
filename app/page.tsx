@@ -8,7 +8,8 @@ const layers = [
   { name: "Administrative divisions", status: "LIVE" },
   { name: "District boundaries", status: "LIVE" },
   { name: "Land cover (ESA WorldCover 2021)", status: "LIVE" },
-  { name: "River network (FAO AQUASTAT 2026)", status: "LIVE" },
+  { name: "River network (FAO AQUASTAT 2026 WMS)", status: "LIVE" },
+  { name: "Local river reaches (attribute-enabled)", status: "DATA REQUIRED" },
   { name: "Solar resource", status: "PLANNED" },
   { name: "Wind resource", status: "PLANNED" },
   { name: "Rivers & flow", status: "PLANNED" },
@@ -33,7 +34,7 @@ export default function Home() {
           <p className="eyebrow">WORKSPACE</p>
           <h1>Explore Bangladesh</h1>
           <h2>MAP LAYERS</h2>
-          <p className="muted">Division and district boundaries, ESA WorldCover land-cover visualization, and the FAO AQUASTAT 2026 river-network WMS are available. The river overlay is for map visualization; its classified attributes are not yet exposed for analysis.</p>
+          <p className="muted">Division and district boundaries, ESA WorldCover land-cover visualization, and the FAO AQUASTAT 2026 river-network WMS are available. The FAO WMS is a visual reference. An attribute-enabled local river layer is wired to a viewport-filtered API, but it remains unavailable until the source extract is downloaded, validated and simplified.</p>
           {layers.map((layer) => {
             const enabled = active.includes(layer.name);
             const available = layer.status === "LIVE";
@@ -64,7 +65,7 @@ export default function Home() {
             showDivisions={active.includes("Administrative divisions")}
             showDistricts={active.includes("District boundaries")}
             showLandCover={active.includes("Land cover (ESA WorldCover 2021)")}
-            showRivers={active.includes("River network (FAO AQUASTAT 2026)")}
+            showRivers={active.includes("River network (FAO AQUASTAT 2026 WMS)")}\n            showLocalRivers={active.includes("Local river reaches (attribute-enabled)")}
           />
           <footer>© OpenStreetMap contributors · FAO AQUASTAT Rivers (Global - edition 2026), CC BY 4.0 · ADM1 divisions: geoBoundaries / Wikimedia Commons (2015, CC0 1.0) · ADM2 districts: geoBoundaries / BBS / OCHA ROAP (2020, CC BY 3.0 IGO)</footer>
         </section>
