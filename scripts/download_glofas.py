@@ -11,7 +11,6 @@ import argparse
 import calendar
 import hashlib
 import json
-import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -126,7 +125,7 @@ def main() -> int:
                         "A bounding-box subset can still be large; request one month first."
                     ]
                 }
-                manifest.write_text(json.dumps(record, indent=2) + "\\n", encoding="utf-8")
+                manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
                 print(f"Saved {target} ({target.stat().st_size:,} bytes)")
             except Exception:
                 if temporary.exists():
