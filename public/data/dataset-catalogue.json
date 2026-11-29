@@ -177,10 +177,13 @@
       "spatial_resolution": "global vector river network; reach scale",
       "temporal_coverage": "2026 edition; derived/static network and indicators",
       "license": "CC BY 4.0",
-      "access": "WMS 1.3.0 layer river_network; PNG visualization and GetFeatureInfo advertised. Feature attributes and 2026 flow-regime field still need runtime verification.",
-      "limitations": "Flow-regime class is indicator-derived, not a measured monthly hydrograph. Long-term average discharge is not current or seasonal station data.",
-      "status": "integrated-map-visualization-only",
-      "attribution": "River network: FAO AQUASTAT, Rivers (Global - edition 2026), CC BY 4.0"
+      "access": "WMS 1.3.0 river_network visualization plus WFS 2.0.0 feature type aquamaps:river_network; WFS advertises GeoJSON, SHAPE-ZIP, CSV and paging. Reproducible Bangladesh bbox downloader committed at scripts/download_fao_rivers.py; local download not yet executed.",
+      "limitations": "Flow-regime classification is derived, not measured monthly discharge. Long-term average discharge is not current or seasonal station data. Exact returned field names/codes require local sample inspection.",
+      "status": "map-visualization-integrated; local-analysis-download-script-committed",
+      "attribution": "River network: FAO AQUASTAT, Rivers (Global - edition 2026), CC BY 4.0",
+      "wfs_url": "https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/wfs",
+      "feature_type": "aquamaps:river_network",
+      "ingestion_script": "scripts/download_fao_rivers.py"
     }
   ]
 }
