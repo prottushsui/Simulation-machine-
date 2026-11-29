@@ -8,6 +8,7 @@ No paid service or cloud compute is used.
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import json
 import os
@@ -42,7 +43,7 @@ def parse_months(value: str) -> list[str]:
         months = [int(part.strip()) for part in value.split(",") if part.strip()]
     if not months or any(month < 1 or month > 12 for month in months):
         raise ValueError("Months must be between 1 and 12.")
-    return [f"{month:02d}" for month in months]
+    return [f"{month:02d}" for month in sorted(set(months))]
 
 
 def sha256(path: Path) -> str:
@@ -72,7 +73,7 @@ def main() -> int:
 
     for year in range(args.start_year, args.end_year + 1):
         for month in months:
-            days = [f"{day:02d}" for day in range(1, 32)]
+            days = [f"{day:02d}" for day in range(1, calendar.monthrange(year, int(month))[1] + 1)]
             target = args.output / f"glofas_discharge_{year}_{month}.grib"
             manifest = target.with_suffix(".manifest.json")
             if target.exists() and target.stat().st_size > 0 and manifest.exists():
