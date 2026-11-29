@@ -65,7 +65,8 @@ export default function Home() {
             showDivisions={active.includes("Administrative divisions")}
             showDistricts={active.includes("District boundaries")}
             showLandCover={active.includes("Land cover (ESA WorldCover 2021)")}
-            showRivers={active.includes("River network (FAO AQUASTAT 2026 WMS)")}\n            showLocalRivers={active.includes("Local river reaches (attribute-enabled)")}
+            showRivers={active.includes("River network (FAO AQUASTAT 2026 WMS)")}
+            showLocalRivers={active.includes("Local river reaches (attribute-enabled)")}
           />
           <footer>© OpenStreetMap contributors · FAO AQUASTAT Rivers (Global - edition 2026), CC BY 4.0 · ADM1 divisions: geoBoundaries / Wikimedia Commons (2015, CC0 1.0) · ADM2 districts: geoBoundaries / BBS / OCHA ROAP (2020, CC BY 3.0 IGO)</footer>
         </section>
