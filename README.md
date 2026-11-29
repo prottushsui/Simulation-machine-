@@ -14,7 +14,7 @@ A Bangladesh-first, map-based environmental and renewable-energy scenario labora
 - Lightweight display-layer generator (`python scripts/build_river_display_layer.py`) creates a separate simplified GeoJSON and manifest while preserving the full source extract unchanged.
 - Viewport-filtered FAO WFS river API (`/api/rivers?bbox=west,south,east,north`) that requests only the visible extent, caches responses for 15 minutes, and caps each response at 2,000 reaches. The interactive attribute layer activates at zoom level 9 or closer; the browser never downloads the complete national extract.
 - Boundary data is fetched through server-side routes and cached; map geometry is requested only when a layer is enabled.
-- Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.\n- BWDB surface-water discharge station layer currently includes three verified station metadata records, with published data-availability periods. It shows station locations and coverage metadata only; no measured discharge series is bundled.\n- Seasonal hydrology source plan now distinguishes BWDB observations from Copernicus GloFAS modelled daily discharge reanalysis (0.05° grid, 1979 onward). GloFAS data have not yet been downloaded or integrated.
+- Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.\n- BWDB surface-water discharge station layer includes a small starter set of station metadata only; no measured discharge series is bundled. No paid BWDB records are required for the free GloFAS route.\n- Seasonal hydrology source plan now distinguishes BWDB observations from Copernicus GloFAS modelled daily discharge reanalysis (0.05° grid, 1979 onward). GloFAS data have not yet been downloaded or integrated.
 - Scenario setup shell for solar, wind, hydro, tidal and nature-based interventions.
 
 **Verification status:** Source code and endpoints have been committed, and the geoBoundaries metadata endpoints were inspected. A live FAO WFS one-feature sample has been retrieved; explicit `SORTBY=hyriv_id` is required by the service and is now included in the downloader. The bulk download, validator, local production build and live application/API smoke tests have not yet succeeded in this environment. The viewport WFS API and client integration are source-committed. The upstream FAO service was live-tested for a Dhaka-area viewport: 782 reaches returned from 782 matched, with MultiLineString geometries and expected reach attributes. A 50-feature Bangladesh-plus-buffer page also confirmed stable pagination using SORTBY=hyriv_id, with 68,382 matches reported. The deployed Next.js route and browser map have not yet been smoke-tested; requests with more than 2,000 matches are truncated to the first sorted page. Treat map/API runtime behavior as unverified until those checks are run.
@@ -49,3 +49,15 @@ npm start
 ## Model integrity
 
 Every dataset must record its source, license, units, spatial resolution, temporal coverage, processing steps and limitations. Distinguish observations, derived estimates and hypothetical scenario outputs.
+
+
+### Free seasonal hydrology data
+
+A free-account GloFAS EWDS downloader is available at `scripts/download_glofas.py`. Start with one month:
+
+```bash
+python -m pip install cdsapi
+python scripts/download_glofas.py --start-year 2020 --end-year 2020 --months 6
+```
+
+Requires a free EWDS account, accepted CEMS-FLOODS dataset terms and local `~/.cdsapirc` configuration. No paid data, API or hosted compute is required. See `docs/raster-and-hydro-ingestion.md` for the zero-cash workflow and interpretation limitations. Raw data are saved locally under `data/glofas/` and should not be committed.
