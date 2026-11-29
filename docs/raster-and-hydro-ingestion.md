@@ -91,3 +91,51 @@ The default request covers 19.5–27.5°N and 87.5–93.5°E, a modest Banglades
 Generated files are git-ignored to avoid committing bulky data or changing the source data silently. The manifest records retrieval time, WFS feature type, bbox, number of features, property names, license, attribution and SHA-256 checksum. The script uses WFS 2.0 pagination and has a 200,000-feature safety cap. If the service changes or rejects axis order, the script fails explicitly; do not silently fall back to a global download.
 
 **Before analytical use:** inspect `properties_present` and representative feature records; verify the flow-regime field coding against the HydRiver Phase 4 report; check feature counts and geometries in QGIS; confirm the downloaded CRS and coordinate order; inspect cross-border connectivity. Do not interpret `DIS_AV_CMS` as a current flow or the classifier as a monthly hydrograph. Join BWDB station time series separately for observed seasonal discharge.
+
+
+## Seasonal hydrology — BWDB observations and GloFAS reanalysis
+
+Research checked 2026-11-29. The application now includes a small, explicitly labelled BWDB discharge-station metadata layer. It does not contain measured discharge values.
+
+### BWDB station metadata
+
+Official BWDB data-availability page: https://hydrology.bwdb.gov.bd/index.php?pagetitle=discharge
+
+A starter subset of three discharge stations is recorded in `public/data/bwdb-discharge-stations.json`. The coordinates, river names and availability date ranges are transcribed from the official BWDB surface-water discharge availability table. The station layer is for locating candidate gauge records and checking period coverage only.
+
+Important access limitation: BWDB's published data-rate page lists observed discharge at BDT 40 per record, monthly discharge at BDT 40 per record, and annual highest/lowest/mean values at BDT 300 per year. These are published rates, not confirmation of an open bulk-download API. Confirm current rates, permission, and reuse terms with BWDB before acquiring data. A date range does not mean every date has an observation; missing years and within-year gaps must be checked.
+
+The station layer must never display a hydrograph until the corresponding BWDB values have actually been obtained and quality-checked. Each acquired series must retain station ID, timestamp, value, unit, measurement method, quality flag, source file, missingness and any datum information.
+
+### GloFAS historical river discharge
+
+Preferred complementary model product: Copernicus Emergency Management Service, GloFAS historical reanalysis, DOI 10.24381/cds.a4fdd6b9.
+
+- Global daily modelled river discharge at 0.05° resolution (about 5 km), with historical coverage beginning 1979.
+- LISFLOOD hydrological model forced by ERA5 meteorological reanalysis.
+- Available in GRIB2 and NetCDF; current EWDS documentation describes v5.0 and v4.0.
+- It is modelled reanalysis, not gauge observation. Use it to screen seasonal patterns and fill geographic context, not to replace BWDB validation.
+- EWDS API request structure changed in July 2026. Implement downloads against current documentation, not an old CDS API example.
+- Keep consolidated and intermediate products separate. Do not merge model versions without a documented harmonization step.
+
+Sources:
+- https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical
+- https://www.ecmwf.int/en/forecasts/datasets/river-discharge-and-related-historical-data-global-flood-awareness-system
+
+### Planned seasonal processing
+
+For every station or river-grid cell, derive monthly climatology only after data acquisition:
+1. Preserve daily series and quality flags.
+2. Calculate monthly mean, median, 10th/90th percentile and valid-day count for each calendar month.
+3. Calculate seasonal summaries using an explicit Bangladesh seasonal calendar; preserve month-level values rather than collapsing everything to annual mean.
+4. Report baseline period and completeness threshold for each statistic.
+5. Compare BWDB observations against GloFAS at matched locations and dates; report bias and correlation before using GloFAS for screening.
+6. Keep tidal stations separate from non-tidal discharge series unless the tidal measurement method and statistic are compatible.
+7. Do not infer hydropower generation from discharge alone. Later screening also needs head, environmental flow, sediment, fish passage, salinity and operational constraints.
+
+### Current implementation boundary
+
+- BWDB station availability layer: implemented for three verified stations.
+- BWDB observed time series: not acquired; published data access may incur fees.
+- GloFAS historical data: selected as the gridded modelled-flow source; no NetCDF/GRIB extract has been downloaded or integrated yet.
+- Seasonal charts, spatial flow rasters and dam/tidal scenario calculations: not implemented.
