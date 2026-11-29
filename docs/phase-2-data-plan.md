@@ -18,6 +18,14 @@ This is a gridded satellite/reanalysis-derived estimate, not a local ground-stat
 
 The endpoint restricts coordinates to the Bangladesh study-area bounding box and caches successful responses for 24 hours.
 
+## Integrated land-cover visualization: ESA WorldCover 2021 v200
+
+The map has an optional WMS overlay using the official Terrascope service and layer `WORLDCOVER_2021_MAP`. This is a visualization service: ESA explicitly warns that WMS imagery is not suitable for analytical pixel-value extraction. For analysis, download the relevant COG tiles, preserve their categorical class codes and process them locally/server-side. The 2021 product has 11 classes, 10 m source resolution and 76.7% reported overall validation accuracy. License is CC BY 4.0; use ESA's required attribution in maps and exports.
+
+Sources:
+- https://esa-worldcover.org/en/data-access
+- https://titiler.terrascope.be/wms
+
 ## Priority layers
 1. Administrative boundaries and coastlines.
 2. River network and catchment boundaries.
@@ -60,6 +68,7 @@ HDX/OCHA's Bangladesh COD-AB remains a higher-detail candidate for later upazila
 - Dataset catalogue is committed with source metadata.
 - Genuine division and district boundary layers are available through cached server endpoints; validate API responses and map rendering in a production build before calling them runtime-verified.
 - Monthly solar and wind data are represented separately from annual averages.
+- Land-cover WMS is labelled visualization-only; analysis must use source COGs and class codes.
 - River geometry and DEM use compatible coordinate reference systems.
 - No fabricated measurements are included.
 - Each layer exposes source, units, date range, resolution and limitations.
