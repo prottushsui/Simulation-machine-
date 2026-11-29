@@ -60,10 +60,14 @@ function FAORiverLayer({ enabled }: { enabled: boolean }) {
     let controller: AbortController | null = null;
     const load = () => {
       controller?.abort();
+      if (map.getZoom() < 9) {
+        setData(null);
+        return;
+      }
       controller = new AbortController();
       const bounds = map.getBounds();
       const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()].join(",");
-      fetch(`/api/rivers?bbox=${encodeURIComponent(bbox)}&limit=2500`, { signal: controller.signal })
+      fetch(`/api/rivers?bbox=${encodeURIComponent(bbox)}&limit=2000`, { signal: controller.signal })
         .then(async (response) => {
           if (!response.ok) throw new Error("FAO river data is temporarily unavailable. Try a closer zoom level.");
           return (await response.json()) as RiverPayload;
