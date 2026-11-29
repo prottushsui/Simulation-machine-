@@ -72,3 +72,22 @@ A mapped river without a corresponding observed flow series must remain a geomet
 - Inspect representative locations in QGIS or an equivalent GIS.
 - Add attribution to both the map and export metadata.
 - Only then change a layer from PLANNED to LIVE.
+
+## FAO AQUASTAT Rivers 2026 — reproducible vector ingestion
+
+The FAO AQUAMAPS host advertises a WFS 2.0.0 feature service at `https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/wfs`. The `GetCapabilities` document lists feature type `aquamaps:river_network`, GeoJSON (`application/json`), zipped shapefile (`SHAPE-ZIP`) and CSV output, with result paging. This supports a country-clipped vector workflow.
+
+Run from the repository root (Python 3.10+; standard library only):
+
+```bash
+python scripts/download_fao_rivers.py
+```
+
+The default request covers 19.5–27.5°N and 87.5–93.5°E, a modest Bangladesh buffer that retains some cross-border reaches. It writes:
+
+- `public/data/generated/fao-rivers-bangladesh.geojson`
+- `public/data/generated/fao-rivers-bangladesh.manifest.json`
+
+Generated files are git-ignored to avoid committing bulky data or changing the source data silently. The manifest records retrieval time, WFS feature type, bbox, number of features, property names, license, attribution and SHA-256 checksum. The script uses WFS 2.0 pagination and has a 200,000-feature safety cap. If the service changes or rejects axis order, the script fails explicitly; do not silently fall back to a global download.
+
+**Before analytical use:** inspect `properties_present` and representative feature records; verify the flow-regime field coding against the HydRiver Phase 4 report; check feature counts and geometries in QGIS; confirm the downloaded CRS and coordinate order; inspect cross-border connectivity. Do not interpret `DIS_AV_CMS` as a current flow or the classifier as a monthly hydrograph. Join BWDB station time series separately for observed seasonal discharge.
