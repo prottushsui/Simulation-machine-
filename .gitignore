@@ -3,3 +3,6 @@ node_modules
 out
 .env*
 .DS_Store
+
+# Generated country-clipped research datasets (download with scripts)
+public/data/generated/
