@@ -1,0 +1,123 @@
+{
+  "catalogue_version": "0.1.0",
+  "region": "Bangladesh",
+  "status": "candidate_sources_only",
+  "note": "No observations are bundled in this catalogue. Each source must be evaluated and its license, coverage, resolution and variables verified before use.",
+  "datasets": [
+    {
+      "id": "nasa-power",
+      "title": "NASA POWER meteorology and solar",
+      "publisher": "NASA",
+      "url": "https://power.larc.nasa.gov/",
+      "variables": [
+        "solar irradiance",
+        "temperature",
+        "precipitation",
+        "wind"
+      ],
+      "temporal_resolution": "hourly/daily/monthly depending on product",
+      "status": "candidate"
+    },
+    {
+      "id": "era5",
+      "title": "ERA5 reanalysis",
+      "publisher": "Copernicus Climate Change Service",
+      "url": "https://cds.climate.copernicus.eu/",
+      "variables": [
+        "wind components",
+        "temperature",
+        "precipitation",
+        "surface radiation"
+      ],
+      "temporal_resolution": "hourly",
+      "status": "candidate"
+    },
+    {
+      "id": "global-solar-atlas",
+      "title": "Global Solar Atlas",
+      "publisher": "World Bank / ESMAP and partners",
+      "url": "https://globalsolaratlas.info/",
+      "variables": [
+        "GHI",
+        "DNI",
+        "PVOUT"
+      ],
+      "temporal_resolution": "long-term climatology",
+      "status": "candidate"
+    },
+    {
+      "id": "global-wind-atlas",
+      "title": "Global Wind Atlas",
+      "publisher": "DTU / World Bank",
+      "url": "https://globalwindatlas.info/",
+      "variables": [
+        "wind speed",
+        "wind power density"
+      ],
+      "temporal_resolution": "long-term climatology",
+      "status": "candidate"
+    },
+    {
+      "id": "hydrosheds",
+      "title": "HydroSHEDS",
+      "publisher": "HydroSHEDS consortium",
+      "url": "https://www.hydrosheds.org/",
+      "variables": [
+        "river network",
+        "basins",
+        "flow direction"
+      ],
+      "temporal_resolution": "static/derived",
+      "status": "candidate"
+    },
+    {
+      "id": "esa-worldcover",
+      "title": "ESA WorldCover",
+      "publisher": "European Space Agency",
+      "url": "https://esa-worldcover.org/",
+      "variables": [
+        "land cover"
+      ],
+      "temporal_resolution": "product-year snapshots",
+      "status": "candidate"
+    },
+    {
+      "id": "copernicus-dem",
+      "title": "Copernicus DEM",
+      "publisher": "Copernicus / ESA",
+      "url": "https://dataspace.copernicus.eu/",
+      "variables": [
+        "elevation"
+      ],
+      "temporal_resolution": "static",
+      "status": "candidate"
+    },
+    {
+      "id": "bwdb",
+      "title": "Hydrological observations and river data",
+      "publisher": "Bangladesh Water Development Board",
+      "url": "https://www.bwdb.gov.bd/",
+      "variables": [
+        "river discharge",
+        "water level",
+        "flood information"
+      ],
+      "temporal_resolution": "station-dependent",
+      "status": "access-and-licence-review-required"
+    },
+    {
+      "id": "bmd",
+      "title": "Meteorological observations",
+      "publisher": "Bangladesh Meteorological Department",
+      "url": "https://bmd.gov.bd/",
+      "variables": [
+        "rainfall",
+        "temperature",
+        "wind",
+        "weather"
+      ],
+      "temporal_resolution": "station-dependent",
+      "status": "access-and-licence-review-required"
+    }
+  ]
+}
