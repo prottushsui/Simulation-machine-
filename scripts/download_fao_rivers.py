@@ -85,6 +85,9 @@ def main() -> int:
             "BBOX": bbox,
             "COUNT": str(args.page_size),
             "STARTINDEX": str(start_index),
+            # The FAO GeoServer layer has no default natural-order key. Explicit
+            # sorting is required for reliable WFS paging; field names are lowercase.
+            "SORTBY": "hyriv_id",
         }
         payload = request_json(params)
         batch = payload.get("features", [])
