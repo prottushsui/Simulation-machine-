@@ -12,7 +12,6 @@ const layers = [
   { name: "Wind resource", status: "PLANNED" },
   { name: "Rivers & flow", status: "PLANNED" },
   { name: "Elevation", status: "PLANNED" },
-  { name: "Land cover", status: "PLANNED" },
   { name: "Environmental sensitivity", status: "PLANNED" },
 ];
 
