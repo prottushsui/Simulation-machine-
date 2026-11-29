@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import stationData from "../../../public/data/bwdb-discharge-stations.json";
+import stationData from "../../../../public/data/bwdb-discharge-stations.json";
 
 export const revalidate = 3600;
 
