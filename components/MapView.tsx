@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GeoJSON, MapContainer, TileLayer, WMSTileLayer, useMap, useMapEvents } from "react-leaflet";
+import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer, WMSTileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 
 type RiverPayload = FeatureCollection & { meta?: { matched: number; returned: number; truncated: boolean } };
+
+type BWDBStation = { station_id: string; station_name: string; river: string; district: string; upazila: string; latitude: number; longitude: number; first_available: string; last_available: string };
+type BWDBStationsPayload = { stations: BWDBStation[]; source_url: string; data_class: string; limitations: string[] };
 
 type BoundaryPayload = {
   geojson: FeatureCollection;
@@ -135,7 +138,7 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <FAORiverLayer enabled={showLocalRivers} />
+      <FAORiverLayer enabled={showLocalRivers} />\n      <BWDBStationsLayer enabled={showHydroStations} />
       {showRivers && (
         <WMSTileLayer
           url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
