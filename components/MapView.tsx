@@ -52,11 +52,13 @@ export default function MapView({
   showDivisions,
   showDistricts,
   showLandCover,
+  showRivers,
 }: {
   onSelect: (p: { lat: number; lng: number }) => void;
   showDivisions: boolean;
   showDistricts: boolean;
   showLandCover: boolean;
+  showRivers: boolean;
 }) {
   const divisions = useBoundaryLayer(showDivisions, "/api/boundaries/divisions");
   const districts = useBoundaryLayer(showDistricts, "/api/boundaries/districts");
@@ -67,6 +69,17 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      {showRivers && (
+        <WMSTileLayer
+          url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
+          layers="river_network"
+          format="image/png"
+          transparent={true}
+          version="1.3.0"
+          attribution='River network: FAO AQUASTAT, Rivers (Global - edition 2026), CC BY 4.0'
+          opacity={0.88}
+        />
+      )}
       {showLandCover && (
         <WMSTileLayer
           url="https://titiler.terrascope.be/wms"
