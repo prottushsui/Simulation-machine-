@@ -174,3 +174,19 @@ GloFAS is LISFLOOD modelled discharge forced by ERA5, not measured discharge. Us
 - No paid APIs, hosted compute or commercial map tiles required by this ingestion workflow.
 - The user runs the download locally on their own computer; data volume and processing time depend on the selected period.
 - The app currently has no GloFAS raster/time-series visualization. This script is the reproducible free-data acquisition stage, not a finished hydrology map.
+
+
+### Local GloFAS monthly grid processing
+
+After downloading one or more years, install the free local processing stack:
+
+```bash
+python -m pip install "xarray" "cfgrib" "eccodes" "numpy"
+python scripts/process_glofas.py --input data/glofas
+```
+
+The processor reads monthly GRIB files, pools valid daily discharge values by calendar month and grid cell, and writes a compact point-GeoJSON preview plus a manifest under `data/glofas/processed/`. Each point has `q01`–`q12` monthly mean discharge values (m³/s) and `n01`–`n12` valid-day counts. Null means no usable values. The manifest records input checksums, years represented for each month, method and limitations.
+
+A single-month download can only populate that calendar month's field. To create a 12-month climatology, download the same chosen baseline years for all 12 months. Use one GloFAS system version throughout. The processor refuses grid mismatches and outputs above 50,000 grid points.
+
+This is a local analysis output, not yet a deployed map layer. Raw GRIB files and derived GeoJSON remain ignored by Git so the repository does not absorb large research data. App integration and deployment packaging are separate steps after inspecting the generated extent, feature count and valid-day counts.
