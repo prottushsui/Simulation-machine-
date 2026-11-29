@@ -5,6 +5,28 @@
   "note": "No observations are bundled in this catalogue. Each source must be evaluated and its license, coverage, resolution and variables verified before use.",
   "datasets": [
     {
+      "id": "geoboundaries-bgd-adm1",
+      "title": "Bangladesh division boundaries",
+      "publisher": "geoBoundaries / Wikimedia Commons",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/",
+      "variables": ["division polygons"],
+      "spatial_resolution": "administrative polygons",
+      "boundary_vintage": "2015",
+      "license": "CC0 1.0",
+      "status": "integrated-server-cached-api"
+    },
+    {
+      "id": "geoboundaries-bgd-adm2",
+      "title": "Bangladesh district boundaries",
+      "publisher": "geoBoundaries / Bangladesh Bureau of Statistics / OCHA ROAP",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/",
+      "variables": ["district polygons"],
+      "spatial_resolution": "administrative polygons",
+      "boundary_vintage": "2020",
+      "license": "CC BY 3.0 IGO",
+      "status": "integrated-server-cached-api"
+    },
+    {
       "id": "nasa-power",
       "title": "NASA POWER meteorology and solar",
       "publisher": "NASA",
