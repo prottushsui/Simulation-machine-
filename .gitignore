@@ -6,3 +6,6 @@ out
 
 # Generated country-clipped research datasets (download with scripts)
 public/data/generated/
+
+# Local GloFAS downloads and derived grids; do not commit research data
+data/glofas/
