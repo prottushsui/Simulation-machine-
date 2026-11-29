@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GeoJSON, MapContainer, TileLayer, WMSTileLayer, useMapEvents } from "react-leaflet";
+import { GeoJSON, MapContainer, TileLayer, WMSTileLayer, useMap, useMapEvents } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
+
+type RiverPayload = FeatureCollection & { meta?: { matched: number; returned: number; truncated: boolean } };
 
 type BoundaryPayload = {
   geojson: FeatureCollection;
@@ -47,6 +49,60 @@ function useBoundaryLayer(enabled: boolean, endpoint: string) {
   return { payload, error };
 }
 
+
+function LocalRiverLayer({ enabled }: { enabled: boolean }) {
+  const map = useMap();
+  const [data, setData] = useState<RiverPayload | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    let controller: AbortController | null = null;
+    const load = () => {
+      controller?.abort();
+      controller = new AbortController();
+      const bounds = map.getBounds();
+      const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()].join(",");
+      fetch(`/api/rivers?bbox=${encodeURIComponent(bbox)}&limit=2500`, { signal: controller.signal })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("Local river data is not ready. Generate the FAO extract and display layer first.");
+          return (await response.json()) as RiverPayload;
+        })
+        .then((payload) => { if (!cancelled) setData(payload); })
+        .catch((error: unknown) => {
+          if (!cancelled && !(error instanceof Error && error.name === "AbortError")) {
+            console.warn(error instanceof Error ? error.message : "River layer request failed.");
+          }
+        });
+    };
+    load();
+    map.on("moveend", load);
+    return () => {
+      cancelled = true;
+      controller?.abort();
+      map.off("moveend", load);
+    };
+  }, [enabled, map]);
+
+  if (!enabled || !data) return null;
+  return (
+    <GeoJSON
+      data={data}
+      style={{ color: "#287caa", weight: 1.7, opacity: 0.9 }}
+      onEachFeature={(feature, layer) => {
+        const properties = feature.properties ?? {};
+        const id = properties.hyriv_id ?? properties.fid ?? "Unknown reach";
+        const length = properties.length_km;
+        const flow = properties.dis_av_cms;
+        layer.bindTooltip(
+          `Reach ${String(id)}${typeof length === "number" ? ` · ${length.toFixed(1)} km` : ""}${typeof flow === "number" ? ` · long-term mean flow estimate ${flow.toFixed(2)} m³/s` : ""}`,
+          { sticky: true },
+        );
+      }}
+    />
+  );
+}
+
 export default function MapView({
   onSelect,
   showDivisions,
@@ -69,7 +125,7 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {showRivers && (
+      <LocalRiverLayer enabled={showLocalRivers} />\n      {showRivers && (
         <WMSTileLayer
           url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
           layers="river_network"
