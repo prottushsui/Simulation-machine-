@@ -7,13 +7,14 @@ A Bangladesh-first, map-based environmental and renewable-energy scenario labora
 - Interactive Bangladesh-centred map with click-to-select coordinates.
 - Administrative division boundaries (geoBoundaries ADM1; 2015 vintage; CC0 1.0).
 - District boundaries (geoBoundaries ADM2; 2020 vintage; CC BY 3.0 IGO).
+- Optional ESA WorldCover 2021 v200 land-cover WMS overlay (visualization only; not an analytical raster download).
 - Boundary data is fetched through server-side routes and cached; map geometry is requested only when a layer is enabled.
 - Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.
 - Scenario setup shell for solar, wind, hydro, tidal and nature-based interventions.
 
 **Verification status:** Source code and endpoints have been committed, and the geoBoundaries metadata endpoints were inspected. A local production build and live application/API smoke test have not yet succeeded in this environment. Treat map/API runtime behavior as unverified until those checks are run.
 
-**Data integrity notice:** The boundary vintages differ (ADM1 2015, ADM2 2020). Resource layers and intervention models are not yet implemented. No fabricated resource measurements or simulated impacts should be presented as observations.
+**Data integrity notice:** The boundary vintages differ (ADM1 2015, ADM2 2020). The WorldCover WMS is for visualization only; its RGB map tiles cannot be used as pixel-level analytical values. Resource layers and intervention models are not yet implemented. No fabricated resource measurements or simulated impacts should be presented as observations.
 
 ## Run locally
 
