@@ -6,6 +6,7 @@ import LocationProfile from "../components/LocationProfile";
 const MapView = dynamic(() => import("../components/MapView"), { ssr: false });
 const layers = [
   { name: "Administrative divisions", status: "LIVE" },
+  { name: "District boundaries", status: "LIVE" },
   { name: "Solar resource", status: "PLANNED" },
   { name: "Wind resource", status: "PLANNED" },
   { name: "Rivers & flow", status: "PLANNED" },
@@ -31,7 +32,7 @@ export default function Home() {
           <p className="eyebrow">WORKSPACE</p>
           <h1>Explore Bangladesh</h1>
           <h2>MAP LAYERS</h2>
-          <p className="muted">Live boundary data is available. Other layers remain disabled until their source data is integrated and checked.</p>
+          <p className="muted">Division and district boundaries are available. Resource and environmental layers remain disabled until their source data is integrated and checked.</p>
           {layers.map((layer) => {
             const enabled = active.includes(layer.name);
             const available = layer.status === "LIVE";
@@ -57,8 +58,12 @@ export default function Home() {
         </aside>
         <section className="mapstage">
           <div className="maplabel">BANGLADESH / NATIONAL OVERVIEW <span>BASELINE · NO SIMULATION APPLIED</span></div>
-          <MapView onSelect={setPoint} showDivisions={active.includes("Administrative divisions")} />
-          <footer>© OpenStreetMap contributors · Division boundaries: geoBoundaries gbOpen (CC0 1.0) · NASA POWER point climatology available after location selection</footer>
+          <MapView
+            onSelect={setPoint}
+            showDivisions={active.includes("Administrative divisions")}
+            showDistricts={active.includes("District boundaries")}
+          />
+          <footer>© OpenStreetMap contributors · Division and district boundaries: geoBoundaries gbOpen (verify current source metadata) · NASA POWER point climatology available after location selection</footer>
         </section>
       </div>
     </main>
