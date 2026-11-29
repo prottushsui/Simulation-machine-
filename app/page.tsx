@@ -9,7 +9,8 @@ const layers = [
   { name: "District boundaries", status: "LIVE" },
   { name: "Land cover (ESA WorldCover 2021)", status: "LIVE" },
   { name: "River network (FAO AQUASTAT 2026 WMS)", status: "LIVE" },
-  { name: "River reaches & attributes (FAO WFS)", status: "LIVE" },\n  { name: "BWDB discharge station locations", status: "LIVE" },
+  { name: "River reaches & attributes (FAO WFS)", status: "LIVE" },
+  { name: "BWDB discharge station locations", status: "LIVE" },
   { name: "Solar resource", status: "PLANNED" },
   { name: "Wind resource", status: "PLANNED" },
   { name: "Rivers & flow", status: "PLANNED" },
@@ -66,7 +67,8 @@ export default function Home() {
             showDistricts={active.includes("District boundaries")}
             showLandCover={active.includes("Land cover (ESA WorldCover 2021)")}
             showRivers={active.includes("River network (FAO AQUASTAT 2026 WMS)")}
-            showLocalRivers={active.includes("River reaches & attributes (FAO WFS)")}\n            showHydroStations={active.includes("BWDB discharge station locations")}
+            showLocalRivers={active.includes("River reaches & attributes (FAO WFS)")}
+            showHydroStations={active.includes("BWDB discharge station locations")}\n            showHydroStations={active.includes("BWDB discharge station locations")}
           />
           <footer>© OpenStreetMap contributors · FAO AQUASTAT Rivers (Global - edition 2026), CC BY 4.0 · ADM1 divisions: geoBoundaries / Wikimedia Commons (2015, CC0 1.0) · ADM2 districts: geoBoundaries / BBS / OCHA ROAP (2020, CC BY 3.0 IGO)</footer>
         </section>
