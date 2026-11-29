@@ -109,12 +109,14 @@ export default function MapView({
   showDistricts,
   showLandCover,
   showRivers,
+  showLocalRivers,
 }: {
   onSelect: (p: { lat: number; lng: number }) => void;
   showDivisions: boolean;
   showDistricts: boolean;
   showLandCover: boolean;
   showRivers: boolean;
+  showLocalRivers: boolean;
 }) {
   const divisions = useBoundaryLayer(showDivisions, "/api/boundaries/divisions");
   const districts = useBoundaryLayer(showDistricts, "/api/boundaries/districts");
@@ -125,7 +127,8 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <LocalRiverLayer enabled={showLocalRivers} />\n      {showRivers && (
+      <LocalRiverLayer enabled={showLocalRivers} />
+      {showRivers && (
         <WMSTileLayer
           url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
           layers="river_network"
