@@ -10,13 +10,14 @@ A Bangladesh-first, map-based environmental and renewable-energy scenario labora
 - Optional ESA WorldCover 2021 v200 land-cover WMS overlay (visualization only; not an analytical raster download).
 - Optional FAO AQUASTAT Rivers (Global - edition 2026) WMS overlay for visualization.
 - Reproducible WFS 2.0 downloader for a Bangladesh-plus-buffer river GeoJSON and provenance manifest (`python scripts/download_fao_rivers.py`; Python standard library only).
+- Structural river-extract validator (`python scripts/validate_fao_rivers.py`) reporting geometry, coordinate, attribute-coverage, duplicate-ID and numeric-range diagnostics; it does not validate hydrological correctness.
 - Boundary data is fetched through server-side routes and cached; map geometry is requested only when a layer is enabled.
 - Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.
 - Scenario setup shell for solar, wind, hydro, tidal and nature-based interventions.
 
 **Verification status:** Source code and endpoints have been committed, and the geoBoundaries metadata endpoints were inspected. A local production build and live application/API smoke test have not yet succeeded in this environment. Treat map/API runtime behavior as unverified until those checks are run.
 
-**Data integrity notice:** The boundary vintages differ (ADM1 2015, ADM2 2020). The WorldCover WMS is for visualization only; its RGB map tiles cannot be used as pixel-level analytical values. Solar/wind resource map layers, DEM, local analytical river dataset download/runtime validation, BWDB time-series joins, and intervention models are not yet implemented. No fabricated resource measurements or simulated impacts should be presented as observations.
+**Data integrity notice:** The boundary vintages differ (ADM1 2015, ADM2 2020). The WorldCover WMS is for visualization only; its RGB map tiles cannot be used as pixel-level analytical values. Solar/wind resource map layers, DEM, local analytical river dataset download/runtime validation (the validator is committed but has not yet been run against a live extract), BWDB time-series joins, and intervention models are not yet implemented. No fabricated resource measurements or simulated impacts should be presented as observations.
 
 ## Run locally
 
