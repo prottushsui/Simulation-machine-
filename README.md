@@ -11,6 +11,7 @@ A Bangladesh-first, map-based environmental and renewable-energy scenario labora
 - Optional FAO AQUASTAT Rivers (Global - edition 2026) WMS overlay for visualization.
 - Reproducible WFS 2.0 downloader for a Bangladesh-plus-buffer river GeoJSON and provenance manifest (`python scripts/download_fao_rivers.py`; Python standard library only).
 - Structural river-extract validator (`python scripts/validate_fao_rivers.py`) reporting geometry, coordinate, attribute-coverage, duplicate-ID and numeric-range diagnostics; it does not validate hydrological correctness.
+- Lightweight display-layer generator (`python scripts/build_river_display_layer.py`) creates a separate simplified GeoJSON and manifest while preserving the full source extract unchanged.
 - Boundary data is fetched through server-side routes and cached; map geometry is requested only when a layer is enabled.
 - Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.
 - Scenario setup shell for solar, wind, hydro, tidal and nature-based interventions.
