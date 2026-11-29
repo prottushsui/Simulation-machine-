@@ -157,7 +157,7 @@ The EWDS API changed in July 2026. Current requests use `year`, `month`, `day`, 
 
 1. Create a free account at EWDS and accept the CEMS-FLOODS licence for this dataset.
 2. Follow the current API setup instructions in the EWDS user profile to create `~/.cdsapirc`. Do not commit credentials.
-3. Install the free Python client: `python -m pip install cdsapi`.
+3. Install the free Python client: `python -m pip install "cdsapi>=0.7.7"`.
 4. Start with a small request: `python scripts/download_glofas.py --start-year 2020 --end-year 2020 --months 6`.
 5. After verifying the file, expand to more months/years. The default script downloads one year; it loops one month at a time to keep requests manageable.
 6. Keep downloaded GRIB files and manifests under local `data/glofas/`; do not commit large raw files to GitHub.
