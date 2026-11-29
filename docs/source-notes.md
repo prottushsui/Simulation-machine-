@@ -19,7 +19,10 @@ A World Bank dataset catalogue lists a Bangladesh Feni solar measurement station
 Source: https://datacatalog.worldbank.org/search/dataset/0038950/bangladesh-solar-radiation-measurement-data
 
 ## Administrative boundaries
-HDX/OCHA lists Bangladesh administrative boundaries through levels 0–3, with 8 divisions, 64 districts and 507 level-3 features in the catalogue description. Validate the current package and its attribution requirements before adding the geometry to the application.
+The application now uses geoBoundaries gbOpen metadata and GeoJSON endpoints for ADM1 divisions and ADM2 districts. Boundary metadata is requested server-side and cached for 24 hours; the client loads geometry only when the corresponding map layer is enabled. Runtime behavior and geometry validity still require a production-build/API test.
+Sources: https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/ and https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
+
+HDX/OCHA's Bangladesh COD-AB dataset remains the candidate source for a future ADM3 upazila/city-corporation layer. Its catalogue describes 8 divisions, 64 districts and 507 level-3 units. Check package version, geometry validity and attribution terms before ingestion.
 Source: https://data.humdata.org/dataset/cod-ab-bgd
 
 ## Data policy
