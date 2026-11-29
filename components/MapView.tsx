@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GeoJSON, MapContainer, TileLayer, useMapEvents } from "react-leaflet";
+import { GeoJSON, MapContainer, TileLayer, WMSTileLayer, useMapEvents } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 
@@ -51,10 +51,12 @@ export default function MapView({
   onSelect,
   showDivisions,
   showDistricts,
+  showLandCover,
 }: {
   onSelect: (p: { lat: number; lng: number }) => void;
   showDivisions: boolean;
   showDistricts: boolean;
+  showLandCover: boolean;
 }) {
   const divisions = useBoundaryLayer(showDivisions, "/api/boundaries/divisions");
   const districts = useBoundaryLayer(showDistricts, "/api/boundaries/districts");
@@ -65,6 +67,17 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      {showLandCover && (
+        <WMSTileLayer
+          url="https://titiler.terrascope.be/wms"
+          layers="WORLDCOVER_2021_MAP"
+          format="image/png"
+          transparent={true}
+          version="1.3.0"
+          attribution='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium'
+          opacity={0.72}
+        />
+      )}
       {showDivisions && divisions.payload && (
         <GeoJSON
           data={divisions.payload.geojson}
