@@ -78,7 +78,8 @@ def main() -> int:
         props = feature.get("properties")
         if isinstance(props, dict):
             for key, value in props.items():
-                property_counts[key] += 1
+                if value is not None:
+                    property_counts[key] += 1
                 if value is not None and isinstance(value, (int, float)) and not isinstance(value, bool):
                     property_values.setdefault(key, []).append(value)
             if args.id_field in props and props[args.id_field] is not None:
