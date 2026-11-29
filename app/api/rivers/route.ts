@@ -7,11 +7,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type RiverCollection = FeatureCollection<Geometry, Record<string, unknown>>;
+type IndexedRiver = { feature: Feature; bounds: [number, number, number, number] };
 
-let cached: RiverCollection | null = null;
-let loadPromise: Promise<RiverCollection> | null = null;
+let cached: IndexedRiver[] | null = null;
+let loadPromise: Promise<IndexedRiver[]> | null = null;
 
-async function loadRivers(): Promise<RiverCollection> {
+async function loadRivers(): Promise<IndexedRiver[]> {
   if (cached) return cached;
   if (!loadPromise) {
     loadPromise = readFile(
@@ -22,8 +23,12 @@ async function loadRivers(): Promise<RiverCollection> {
       if (parsed.type !== "FeatureCollection" || !Array.isArray(parsed.features)) {
         throw new Error("The generated river file is not a valid GeoJSON FeatureCollection.");
       }
-      cached = parsed;
-      return parsed;
+      cached = parsed.features.flatMap((feature) => {
+        if (!feature.geometry) return [];
+        const bounds = geometryBounds(feature.geometry);
+        return bounds ? [{ feature: feature as Feature, bounds }] : [];
+      });
+      return cached;
     }).finally(() => {
       loadPromise = null;
     });
@@ -79,12 +84,10 @@ export async function GET(request: NextRequest) {
     const bounds: [number, number, number, number] = [west, south, east, north];
     const matches: Feature[] = [];
     let matched = 0;
-    for (const feature of collection.features) {
-      if (!feature.geometry) continue;
-      const featureBounds = geometryBounds(feature.geometry);
-      if (!featureBounds || !intersects(featureBounds, bounds)) continue;
+    for (const item of collection) {
+      if (!intersects(item.bounds, bounds)) continue;
       matched += 1;
-      if (matches.length < limit) matches.push(feature as Feature);
+      if (matches.length < limit) matches.push(item.feature);
     }
     return NextResponse.json({
       type: "FeatureCollection",
