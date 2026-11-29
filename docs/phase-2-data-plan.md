@@ -48,12 +48,17 @@ BWDB's public hydrology portal exposes discharge and water-level station listing
 - https://api.ffwc.gov.bd/
 
 ## Administrative boundaries
-A public Bangladesh COD-AB dataset (administrative levels 0–3; 8 divisions, 64 districts and 507 level-3 units in the catalogue description) is listed by HDX/OCHA and BBS. Confirm the current download, metadata, geometry validity and license before bundling:
+The map now requests division (ADM1) and district (ADM2) GeoJSON from the geoBoundaries gbOpen API through cached server routes. The API metadata supplies the boundary year, unit count, source URL and license at request time. The client fetches a layer only when it is enabled. This avoids bundling a large geometry file in the initial application payload.
+- https://www.geoboundaries.org/
+- ADM1 endpoint: https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/
+- ADM2 endpoint: https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
+
+HDX/OCHA's Bangladesh COD-AB remains a higher-detail candidate for later upazila and city-corporation boundaries (8 divisions, 64 districts and 507 level-3 units in its catalogue description). Its package and reuse terms should be reviewed before replacing or supplementing the current source:
 - https://data.humdata.org/dataset/cod-ab-bgd
 
 ## Phase 2 acceptance criteria
 - Dataset catalogue is committed with source metadata.
-- At least one genuine, correctly attributed base geographic layer is rendered.
+- Genuine division and district boundary layers are available through cached server endpoints; validate API responses and map rendering in a production build before calling them runtime-verified.
 - Monthly solar and wind data are represented separately from annual averages.
 - River geometry and DEM use compatible coordinate reference systems.
 - No fabricated measurements are included.
