@@ -9,7 +9,9 @@
       "title": "ESA WorldCover 2021 v200 land-cover map",
       "publisher": "ESA WorldCover consortium",
       "url": "https://titiler.terrascope.be/wms",
-      "variables": ["11-class land-cover classification"],
+      "variables": [
+        "11-class land-cover classification"
+      ],
       "spatial_resolution": "10 m source product",
       "temporal_coverage": "2021",
       "license": "CC BY 4.0",
@@ -22,7 +24,9 @@
       "title": "Bangladesh division boundaries",
       "publisher": "geoBoundaries / Wikimedia Commons",
       "url": "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/",
-      "variables": ["division polygons"],
+      "variables": [
+        "division polygons"
+      ],
       "spatial_resolution": "administrative polygons",
       "boundary_vintage": "2015",
       "license": "CC0 1.0",
@@ -33,7 +37,9 @@
       "title": "Bangladesh district boundaries",
       "publisher": "geoBoundaries / Bangladesh Bureau of Statistics / OCHA ROAP",
       "url": "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/",
-      "variables": ["district polygons"],
+      "variables": [
+        "district polygons"
+      ],
       "spatial_resolution": "administrative polygons",
       "boundary_vintage": "2020",
       "license": "CC BY 3.0 IGO",
@@ -153,6 +159,27 @@
       ],
       "temporal_resolution": "station-dependent",
       "status": "access-and-licence-review-required"
+    },
+    {
+      "id": "fao-aquastat-rivers-2026",
+      "title": "FAO AQUASTAT Rivers (Global - edition 2026)",
+      "publisher": "FAO AQUASTAT",
+      "url": "https://data.fao.org/catalog/dataset/e22667af-3977-4e9f-b58b-67fb91b0fa87",
+      "variables": [
+        "river reach geometry",
+        "perennial/intermittent flow-regime class",
+        "reach connectivity",
+        "flow order",
+        "upstream area",
+        "local catchment area",
+        "long-term average discharge"
+      ],
+      "spatial_resolution": "global vector river network; reach scale",
+      "temporal_coverage": "2026 edition; derived/static network and indicators",
+      "license": "CC BY 4.0",
+      "access": "Catalogue lists river_networkWMS and downloadable vector resource; service endpoint and layer metadata not yet verified",
+      "limitations": "Flow-regime class is indicator-derived, not a measured monthly hydrograph. Long-term average discharge is not current or seasonal station data.",
+      "status": "candidate-review-before-integration"
     }
   ]
 }
