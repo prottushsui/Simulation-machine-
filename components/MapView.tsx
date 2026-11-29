@@ -65,7 +65,7 @@ function FAORiverLayer({ enabled }: { enabled: boolean }) {
       const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()].join(",");
       fetch(`/api/rivers?bbox=${encodeURIComponent(bbox)}&limit=2500`, { signal: controller.signal })
         .then(async (response) => {
-          if (!response.ok) throw new Error("Local river data is not ready. Generate the FAO extract and display layer first.");
+          if (!response.ok) throw new Error("FAO river data is temporarily unavailable. Try a closer zoom level.");
           return (await response.json()) as RiverPayload;
         })
         .then((payload) => { if (!cancelled) setData(payload); })
