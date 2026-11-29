@@ -114,6 +114,37 @@ function FAORiverLayer({ enabled }: { enabled: boolean }) {
   );
 }
 
+function BWDBStationsLayer({ enabled }: { enabled: boolean }) {
+  const [payload, setPayload] = useState<BWDBStationsPayload | null>(null);
+  useEffect(() => {
+    if (!enabled || payload) return;
+    let cancelled = false;
+    fetch("/api/hydrology/stations")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("BWDB station metadata is unavailable.");
+        return (await response.json()) as BWDBStationsPayload;
+      })
+      .then((result) => { if (!cancelled) setPayload(result); })
+      .catch((error: unknown) => console.warn(error instanceof Error ? error.message : "BWDB station request failed."));
+    return () => { cancelled = true; };
+  }, [enabled, payload]);
+
+  if (!enabled || !payload) return null;
+  return <>
+    {payload.stations.map((station) => (
+      <CircleMarker key={station.station_id} center={[station.latitude, station.longitude]} radius={7} pathOptions={{ color: "#7b3fb2", weight: 2, fillColor: "#b78bd4", fillOpacity: 0.9 }}>
+        <Popup>
+          <strong>{station.station_name} · {station.station_id}</strong><br />
+          {station.river} River · {station.district}<br />
+          Data availability: {station.first_available} to {station.last_available}<br />
+          <small>Availability metadata only. No measured discharge series is bundled. Check BWDB for missing years and data-access terms.</small><br />
+          <a href={payload.source_url} target="_blank" rel="noreferrer">BWDB source page</a>
+        </Popup>
+      </CircleMarker>
+    ))}
+  </>;
+}
+
 export default function MapView({
   onSelect,
   showDivisions,
@@ -121,6 +152,7 @@ export default function MapView({
   showLandCover,
   showRivers,
   showLocalRivers,
+  showHydroStations,
 }: {
   onSelect: (p: { lat: number; lng: number }) => void;
   showDivisions: boolean;
@@ -128,6 +160,7 @@ export default function MapView({
   showLandCover: boolean;
   showRivers: boolean;
   showLocalRivers: boolean;
+  showHydroStations: boolean;
 }) {
   const divisions = useBoundaryLayer(showDivisions, "/api/boundaries/divisions");
   const districts = useBoundaryLayer(showDistricts, "/api/boundaries/districts");
@@ -138,7 +171,8 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <FAORiverLayer enabled={showLocalRivers} />\n      <BWDBStationsLayer enabled={showHydroStations} />
+      <FAORiverLayer enabled={showLocalRivers} />
+      <BWDBStationsLayer enabled={showHydroStations} />
       {showRivers && (
         <WMSTileLayer
           url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
