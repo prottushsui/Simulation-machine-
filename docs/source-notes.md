@@ -19,7 +19,7 @@ A World Bank dataset catalogue lists a Bangladesh Feni solar measurement station
 Source: https://datacatalog.worldbank.org/search/dataset/0038950/bangladesh-solar-radiation-measurement-data
 
 ## Administrative boundaries
-The application now uses geoBoundaries gbOpen metadata and GeoJSON endpoints for ADM1 divisions and ADM2 districts. Boundary metadata is requested server-side and cached for 24 hours; the client loads geometry only when the corresponding map layer is enabled. Runtime behavior and geometry validity still require a production-build/API test.
+The application now uses geoBoundaries gbOpen metadata and GeoJSON endpoints for ADM1 divisions and ADM2 districts. Boundary metadata is requested server-side and cached for 24 hours; the client loads geometry only when the corresponding map layer is enabled. The live metadata currently reports ADM1 vintage 2015 (CC0 1.0) and ADM2 vintage 2020 (CC BY 3.0 IGO), so these are not a single synchronized boundary vintage. Runtime behavior and geometry validity still require a production-build/API test.
 Sources: https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/ and https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
 
 HDX/OCHA's Bangladesh COD-AB dataset remains the candidate source for a future ADM3 upazila/city-corporation layer. Its catalogue describes 8 divisions, 64 districts and 507 level-3 units. Check package version, geometry validity and attribution terms before ingestion.
