@@ -18,37 +18,46 @@ function MapClick({ onSelect }: { onSelect: (p: { lat: number; lng: number }) =>
   return null;
 }
 
-export default function MapView({
-  onSelect,
-  showDivisions,
-}: {
-  onSelect: (p: { lat: number; lng: number }) => void;
-  showDivisions: boolean;
-}) {
-  const [boundaries, setBoundaries] = useState<BoundaryPayload | null>(null);
-  const [boundaryError, setBoundaryError] = useState<string | null>(null);
+function useBoundaryLayer(enabled: boolean, endpoint: string) {
+  const [payload, setPayload] = useState<BoundaryPayload | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!showDivisions || boundaries) return;
+    if (!enabled || payload) return;
     let cancelled = false;
-    fetch("/api/boundaries/divisions")
+    fetch(endpoint)
       .then(async (response) => {
-        if (!response.ok) throw new Error("Division boundaries are temporarily unavailable.");
+        if (!response.ok) throw new Error("Boundary data is temporarily unavailable.");
         return (await response.json()) as BoundaryPayload;
       })
-      .then((payload) => {
+      .then((result) => {
         if (!cancelled) {
-          setBoundaries(payload);
-          setBoundaryError(null);
+          setPayload(result);
+          setError(null);
         }
       })
-      .catch((error: unknown) => {
-        if (!cancelled) setBoundaryError(error instanceof Error ? error.message : "Boundary request failed.");
+      .catch((reason: unknown) => {
+        if (!cancelled) setError(reason instanceof Error ? reason.message : "Boundary request failed.");
       });
     return () => {
       cancelled = true;
     };
-  }, [showDivisions, boundaries]);
+  }, [enabled, endpoint, payload]);
+
+  return { payload, error };
+}
+
+export default function MapView({
+  onSelect,
+  showDivisions,
+  showDistricts,
+}: {
+  onSelect: (p: { lat: number; lng: number }) => void;
+  showDivisions: boolean;
+  showDistricts: boolean;
+}) {
+  const divisions = useBoundaryLayer(showDivisions, "/api/boundaries/divisions");
+  const districts = useBoundaryLayer(showDistricts, "/api/boundaries/districts");
 
   return (
     <MapContainer center={[23.8, 90.3]} zoom={7} minZoom={5} className="map">
@@ -56,13 +65,24 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {showDivisions && boundaries && (
+      {showDivisions && divisions.payload && (
         <GeoJSON
-          data={boundaries.geojson}
-          style={{ color: "#1d7656", weight: 2, opacity: 0.9, fillColor: "#72b59a", fillOpacity: 0.08 }}
+          data={divisions.payload.geojson}
+          style={{ color: "#1d7656", weight: 2, opacity: 0.9, fillColor: "#72b59a", fillOpacity: 0.06 }}
           onEachFeature={(feature, layer) => {
             const properties = feature.properties ?? {};
-            const name = properties.shapeName ?? properties.NAME_1 ?? properties.name ?? "Division";
+            const name = properties.shapeName ?? properties.shapeName_en ?? properties.NAME_1 ?? properties.name ?? "Division";
+            layer.bindTooltip(String(name), { sticky: true });
+          }}
+        />
+      )}
+      {showDistricts && districts.payload && (
+        <GeoJSON
+          data={districts.payload.geojson}
+          style={{ color: "#b66a36", weight: 1, opacity: 0.8, fillColor: "#e5a36e", fillOpacity: 0.015 }}
+          onEachFeature={(feature, layer) => {
+            const properties = feature.properties ?? {};
+            const name = properties.shapeName ?? properties.shapeName_en ?? properties.NAME_2 ?? properties.name ?? "District";
             layer.bindTooltip(String(name), { sticky: true });
           }}
         />
