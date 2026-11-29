@@ -30,7 +30,7 @@ def walk_positions(value: Any):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("geojson", nargs="?", default="public/data/generated/fao-rivers-bangladesh.geojson")
-    parser.add_argument("--id-field", default="HYRIV_ID", help="Candidate reach identifier; reported only if present")
+    parser.add_argument("--id-field", default="hyriv_id", help="Candidate reach identifier; reported only if present")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     args = parser.parse_args()
 
