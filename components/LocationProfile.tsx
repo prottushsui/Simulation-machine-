@@ -17,7 +17,7 @@ export default function LocationProfile({ point }: { point:Point }) {
     fetch(`/api/power?lat=${point.lat}&lon=${point.lng}`, { signal:controller.signal })
       .then(async r => { const body = await r.json(); if (!r.ok) throw new Error(body.error || "Data request failed"); return body as Profile; })
       .then(setProfile)
-      .catch(e => { if (e.name !== "AbortError") setError(e.message || "Could not load NASA POWER data."); })
+      .catch(e => { if (!(e instanceof Error) || e.name !== "AbortError") setError(e instanceof Error ? e.message : "Could not load NASA POWER data."); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [point?.lat, point?.lng]);
