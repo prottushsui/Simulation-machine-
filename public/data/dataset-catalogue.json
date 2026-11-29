@@ -137,14 +137,15 @@
       "id": "bwdb",
       "title": "Hydrological observations and river data",
       "publisher": "Bangladesh Water Development Board",
-      "url": "https://www.bwdb.gov.bd/",
+      "url": "https://hydrology.bwdb.gov.bd/index.php?pagetitle=discharge",
       "variables": [
         "river discharge",
         "water level",
         "flood information"
       ],
-      "temporal_resolution": "station-dependent",
-      "status": "access-and-licence-review-required"
+      "temporal_resolution": "station-dependent; availability ranges published; observation series may require paid requests",
+      "status": "station-metadata-integrated; time-series-access-review-required",
+      "access": "Official station availability metadata integrated for a three-station starter subset. BWDB's published rate chart lists BDT 40 per observed or monthly discharge record and BDT 300 per year for annual highest/lowest/mean. Confirm current rates, access permissions and reuse terms before acquisition."
     },
     {
       "id": "bmd",
@@ -184,6 +185,25 @@
       "wfs_url": "https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/wfs",
       "feature_type": "aquamaps:river_network",
       "ingestion_script": "scripts/download_fao_rivers.py"
+    },
+    {
+      "id": "copernicus-glofas-historical",
+      "title": "GloFAS historical river discharge reanalysis",
+      "publisher": "Copernicus Emergency Management Service / ECMWF",
+      "url": "https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical",
+      "doi": "10.24381/cds.a4fdd6b9",
+      "variables": [
+        "daily modelled river discharge",
+        "root-zone soil wetness",
+        "runoff water equivalent"
+      ],
+      "spatial_resolution": "0.05° grid (approximately 5 km)",
+      "temporal_coverage": "1979 to near real time; product version dependent",
+      "temporal_resolution": "daily",
+      "license": "CEMS-FLOODS dataset licence; review current licence and attribution before redistribution",
+      "access": "EWDS download/API; API request structure updated in July 2026. No local Bangladesh extract is bundled.",
+      "limitations": "LISFLOOD river-discharge reanalysis forced by ERA5. Modelled estimates, not gauge observations. Compare against BWDB records at matched locations and dates before local interpretation.",
+      "status": "selected-for-seasonal-hydrology; ingestion-not-yet-implemented"
     }
   ]
 }
