@@ -139,3 +139,38 @@ For every station or river-grid cell, derive monthly climatology only after data
 - BWDB observed time series: not acquired; published data access may incur fees.
 - GloFAS historical data: selected as the gridded modelled-flow source; no NetCDF/GRIB extract has been downloaded or integrated yet.
 - Seasonal charts, spatial flow rasters and dam/tidal scenario calculations: not implemented.
+
+
+## Zero-cash hydrology path
+
+Do not purchase BWDB discharge records for this project. BWDB station locations and availability ranges may be used to identify where public observations could later be requested, but no paid series are required for the next implementation step.
+
+### Free modelled flow data: GloFAS EWDS
+
+GloFAS historical discharge is openly available through the Copernicus Early Warning Data Store under the CEMS-FLOODS dataset licence. A free ECMWF/EWDS account and acceptance of the dataset terms are required; this is not a paid subscription. The portal offers GRIB2 and experimental NetCDF-4, daily discharge at 0.05° resolution, and historical coverage from 1979. Use operational v4.0 for reproducible work unless deliberately testing pre-operational v5.0.
+
+Official source: https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical
+
+The EWDS API changed in July 2026. Current requests use `year`, `month`, `day`, the mandatory `timespan` field, and `average_river_discharge_in_the_last_24_hours`. Do not reuse older examples with `hyear`, `hmonth`, `hday` or the old discharge variable name.
+
+### Local download (no paid cloud service)
+
+1. Create a free account at EWDS and accept the CEMS-FLOODS licence for this dataset.
+2. Follow the current API setup instructions in the EWDS user profile to create `~/.cdsapirc`. Do not commit credentials.
+3. Install the free Python client: `python -m pip install cdsapi`.
+4. Start with a small request: `python scripts/download_glofas.py --start-year 2020 --end-year 2020 --months 6`.
+5. After verifying the file, expand to more months/years. The default script downloads one year; it loops one month at a time to keep requests manageable.
+6. Keep downloaded GRIB files and manifests under local `data/glofas/`; do not commit large raw files to GitHub.
+
+The downloader records the request, product version, checksum, timestamp and limitations beside every file. It defaults to the operational v4.0 consolidated daily mean discharge product and Bangladesh-plus-buffer bounding box.
+
+### Interpretation guardrails
+
+GloFAS is LISFLOOD modelled discharge forced by ERA5, not measured discharge. Use it for exploratory seasonal patterns and broad spatial screening. Compare it with BWDB gauge observations only where the station data are lawfully and freely available. Never label model output as observed flow. Before making a dam or tidal-energy suitability claim, account for environmental flow, sediment, fish migration, floodplain connectivity, salinity and tidal backwater effects.
+
+### Zero-cash scope
+
+- No paid BWDB record purchases.
+- No paid APIs, hosted compute or commercial map tiles required by this ingestion workflow.
+- The user runs the download locally on their own computer; data volume and processing time depend on the selected period.
+- The app currently has no GloFAS raster/time-series visualization. This script is the reproducible free-data acquisition stage, not a finished hydrology map.
