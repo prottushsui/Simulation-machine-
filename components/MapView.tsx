@@ -50,7 +50,7 @@ function useBoundaryLayer(enabled: boolean, endpoint: string) {
 }
 
 
-function LocalRiverLayer({ enabled }: { enabled: boolean }) {
+function FAORiverLayer({ enabled }: { enabled: boolean }) {
   const map = useMap();
   const [data, setData] = useState<RiverPayload | null>(null);
 
@@ -94,8 +94,12 @@ function LocalRiverLayer({ enabled }: { enabled: boolean }) {
         const id = properties.hyriv_id ?? properties.fid ?? "Unknown reach";
         const length = properties.length_km;
         const flow = properties.dis_av_cms;
+        const regime = ["cls_a", "cls_b", "cls_c", "cls_d", "cls_e"]
+          .map((key) => properties[key])
+          .filter((value) => typeof value === "string")
+          .join("/");
         layer.bindTooltip(
-          `Reach ${String(id)}${typeof length === "number" ? ` · ${length.toFixed(1)} km` : ""}${typeof flow === "number" ? ` · long-term mean flow estimate ${flow.toFixed(2)} m³/s` : ""}`,
+          `FAO reach ${String(id)}${typeof length === "number" ? ` · ${length.toFixed(1)} km` : ""}${typeof flow === "number" ? ` · long-term mean flow estimate ${flow.toFixed(2)} m³/s` : ""}${regime ? ` · source codes A–E: ${regime}` : ""}`,
           { sticky: true },
         );
       }}
@@ -127,7 +131,7 @@ export default function MapView({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <LocalRiverLayer enabled={showLocalRivers} />
+      <FAORiverLayer enabled={showLocalRivers} />
       {showRivers && (
         <WMSTileLayer
           url="https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/ows"
