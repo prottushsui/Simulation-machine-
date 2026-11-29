@@ -27,3 +27,11 @@ Source: https://data.humdata.org/dataset/cod-ab-bgd
 
 ## Data policy
 Treat all source descriptions as leads until each downloaded artifact is inspected. Store exact retrieval date, version, license, checksum, CRS, units, temporal coverage, processing history and limitations.
+
+## ESA WorldCover 2021 land-cover visualization
+The application has an optional map overlay using the official Terrascope WMS endpoint and layer `WORLDCOVER_2021_MAP`. ESA identifies WMS as suitable for visualization/cartographic products, not analytical pixel-value extraction. For analytical use, download the relevant 10 m COG tiles, retain the categorical class codes, and process them as raster data. The 2021 v200 product reports 76.7% overall validation accuracy and is licensed CC BY 4.0. Required map attribution is recorded in the application and dataset catalogue.
+Sources: https://esa-worldcover.org/en/data-access and https://titiler.terrascope.be/wms
+
+## HydroRIVERS candidate for river geometry
+HydroRIVERS v1 provides a continental Asia river-network package (103 MB geodatabase or 91 MB shapefile). It represents reaches with catchments of at least 10 km² and/or average flow of at least 0.1 m³/s, and includes mostly geometric attributes plus a long-term average discharge estimate. That estimate is not a measured station time series and must not be presented as current or seasonal discharge. The Asia package is the preferred next source for clipping to Bangladesh and a buffer before simplifying for map display. Download attempted from this environment but did not complete; no river geometry has been bundled or enabled.
+Source: https://www.hydrosheds.org/products/hydrorivers
