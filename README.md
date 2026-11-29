@@ -15,7 +15,7 @@ A Bangladesh-first, map-based environmental and renewable-energy scenario labora
 - Location selection can request NASA POWER monthly point climatology (2001–2020) for solar radiation, 10 m wind speed, temperature and precipitation.
 - Scenario setup shell for solar, wind, hydro, tidal and nature-based interventions.
 
-**Verification status:** Source code and endpoints have been committed, and the geoBoundaries metadata endpoints were inspected. A local production build and live application/API smoke test have not yet succeeded in this environment. Treat map/API runtime behavior as unverified until those checks are run.
+**Verification status:** Source code and endpoints have been committed, and the geoBoundaries metadata endpoints were inspected. A live FAO WFS one-feature sample has been retrieved; explicit `SORTBY=hyriv_id` is required by the service and is now included in the downloader. The bulk download, validator, local production build and live application/API smoke tests have not yet succeeded in this environment. Treat map/API runtime behavior as unverified until those checks are run.
 
 **Data integrity notice:** The boundary vintages differ (ADM1 2015, ADM2 2020). The WorldCover WMS is for visualization only; its RGB map tiles cannot be used as pixel-level analytical values. Solar/wind resource map layers, DEM, local analytical river dataset download/runtime validation (the validator is committed but has not yet been run against a live extract), BWDB time-series joins, and intervention models are not yet implemented. No fabricated resource measurements or simulated impacts should be presented as observations.
 
