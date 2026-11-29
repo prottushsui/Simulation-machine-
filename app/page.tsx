@@ -7,6 +7,7 @@ const MapView = dynamic(() => import("../components/MapView"), { ssr: false });
 const layers = [
   { name: "Administrative divisions", status: "LIVE" },
   { name: "District boundaries", status: "LIVE" },
+  { name: "Land cover (ESA WorldCover 2021)", status: "LIVE" },
   { name: "Solar resource", status: "PLANNED" },
   { name: "Wind resource", status: "PLANNED" },
   { name: "Rivers & flow", status: "PLANNED" },
@@ -32,7 +33,7 @@ export default function Home() {
           <p className="eyebrow">WORKSPACE</p>
           <h1>Explore Bangladesh</h1>
           <h2>MAP LAYERS</h2>
-          <p className="muted">Division and district boundaries are available. Resource and environmental layers remain disabled until their source data is integrated and checked.</p>
+          <p className="muted">Division and district boundaries plus ESA WorldCover land-cover visualization are available. Analytical raster downloads and other resource layers remain disabled until integrated and checked.</p>
           {layers.map((layer) => {
             const enabled = active.includes(layer.name);
             const available = layer.status === "LIVE";
@@ -62,6 +63,7 @@ export default function Home() {
             onSelect={setPoint}
             showDivisions={active.includes("Administrative divisions")}
             showDistricts={active.includes("District boundaries")}
+            showLandCover={active.includes("Land cover (ESA WorldCover 2021)")}
           />
           <footer>© OpenStreetMap contributors · ADM1 divisions: geoBoundaries / Wikimedia Commons (2015, CC0 1.0) · ADM2 districts: geoBoundaries / BBS / OCHA ROAP (2020, CC BY 3.0 IGO)</footer>
         </section>
