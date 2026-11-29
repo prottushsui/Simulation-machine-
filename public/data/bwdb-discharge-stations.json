@@ -1,0 +1,50 @@
+{
+  "dataset": "BWDB surface-water discharge data-availability stations",
+  "publisher": "Bangladesh Water Development Board, Hydroinformatics and Flood Forecasting Circle",
+  "source_url": "https://hydrology.bwdb.gov.bd/index.php?pagetitle=discharge",
+  "retrieved_date": "2026-11-29",
+  "license": "No open reuse license identified on the source page; metadata shown for research discovery only.",
+  "data_class": "official station metadata and data-availability metadata; no discharge observations included",
+  "stations": [
+    {
+      "station_id": "SW203.5",
+      "station_name": "Poamuhuri",
+      "river": "Matamuhuri",
+      "district": "Bandarban",
+      "upazila": "Alikadam",
+      "latitude": 21.4581,
+      "longitude": 92.4545,
+      "first_available": "2019-03-01",
+      "last_available": "2025-06-12"
+    },
+    {
+      "station_id": "SW203A",
+      "station_name": "Alikadam",
+      "river": "Matamuhuri",
+      "district": "Bandarban",
+      "upazila": "Alikadam",
+      "latitude": 21.6435,
+      "longitude": 92.3123,
+      "first_available": "2025-07-12",
+      "last_available": "2026-10-19"
+    },
+    {
+      "station_id": "SW247",
+      "station_name": "Bandarban",
+      "river": "Sangu",
+      "district": "Bandarban",
+      "upazila": "Bandarban Sadar",
+      "latitude": 22.1966,
+      "longitude": 92.2166,
+      "first_available": "1994-04-07",
+      "last_available": "2026-10-15"
+    }
+  ],
+  "limitations": [
+    "This is a verified starter subset, not the complete BWDB station inventory.",
+    "The dates describe data availability on the BWDB page, not proof that every day in the interval has a valid observation.",
+    "The BWDB portal may have missing years and gaps.",
+    "No time-series values are bundled or implied.",
+    "BWDB's published rate page lists fees for observed and monthly discharge records; obtain permission and verify current terms before bulk retrieval."
+  ]
+}
