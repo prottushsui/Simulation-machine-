@@ -72,3 +72,8 @@ HDX/OCHA's Bangladesh COD-AB remains a higher-detail candidate for later upazila
 - River geometry and DEM use compatible coordinate reference systems.
 - No fabricated measurements are included.
 - Each layer exposes source, units, date range, resolution and limitations.
+
+## New river-network candidate: FAO AQUASTAT Rivers 2026
+The FAO AQUASTAT catalogue lists a global river-network dataset derived from HydroRIVERS with an added perennial/intermittent flow-regime classification (1–6). The catalogue also lists a `river_networkWMS` resource and CC BY 4.0 licensing. This should be evaluated before downloading and processing the older HydroRIVERS Asia package. The classification is an indicator derived from HydroATLAS climatic, hydrological and network attributes; it is not measured monthly discharge. Verify the actual WMS endpoint, layer name, supported protocols, feature attributes, service limits and attribution before adding it to the application. Keep WMS use for visualization; use the underlying vector download for attribute analysis and local clipping.
+
+Catalogue: https://data.fao.org/catalog/dataset/e22667af-3977-4e9f-b58b-67fb91b0fa87
